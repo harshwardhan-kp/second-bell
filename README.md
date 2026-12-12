@@ -2,7 +2,7 @@
 
 Team Spark · Code Relay 5.0 · Web2 Agentic AI & Automation × TrueFoundry · Internal Operations & Workforce Automation
 
-**Live demo:** https://second-bell-pi.vercel.app · **Repo:** https://github.com/harshwardhan-kp/second-bell
+**Live demo:** https://second-bell-pi.vercel.app · **Video:** https://second-bell-pi.vercel.app/video · **Repo:** https://github.com/harshwardhan-kp/second-bell
 
 > **All data is synthetic. Messaging is mocked. No real students, volunteers or messages.**
 

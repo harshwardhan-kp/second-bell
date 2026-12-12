@@ -40,7 +40,7 @@ export async function POST(req) {
     try {
       if (task === "cancellation") {
         const out = await llm(
-          `You read messages sent to a college accessibility coordinator. Return JSON {"volunteerId": string|null, "sessionId": string|null, "isCancellation": boolean, "summary": string}. Volunteers: ${ROSTER.map((v) => `${v.id}=${v.name}`).join(", ")}. Sessions: ${TIMETABLE.map((s) => `${s.id}=${s.course} ${s.start}`).join(", ")}. Use null when unsure. Never invent IDs.`,
+          `You read messages sent to a college accessibility coordinator. Return JSON {"volunteerId": string|null, "sessionId": string|null, "isCancellation": boolean, "summary": string}. Volunteers: ${ROSTER.map((v) => `${v.id}=${v.name}`).join(", ")}. Sessions: ${TIMETABLE.map((s) => `${s.id}=${s.course} ${s.start}`).join(", ")}. Use null when unsure. Never invent IDs. "summary" must be at most 8 words in the form "<full name> cancels <course> <start time>", with no pronouns.`,
           text
         );
         const valid = (!out.volunteerId || ROSTER.some((v) => v.id === out.volunteerId)) && (!out.sessionId || TIMETABLE.some((s) => s.id === out.sessionId));
