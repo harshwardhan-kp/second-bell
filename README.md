@@ -8,6 +8,10 @@ Team Spark · Code Relay 5.0 · Web2 Agentic AI & Automation × TrueFoundry · I
 
 At 9:10 a.m. a scribe cancels before a 10 a.m. exam. Two students need scribes, one in English and one in Odia. First-come assignment gives the bilingual volunteer to the English student and leaves the Odia student uncovered. Second Bell runs maximum bipartite matching over every overlapping request: same volunteers, one more student covered. It pauses for coordinator approval before any outreach, and a match isn't a booking until the volunteer accepts.
 
+![Dashboard paused at the approval gate](docs/screens/01-approval-full.png)
+
+Snapshot URLs: `/?demo=1` (approval gate), `/?demo=decline`, `/?demo=stale`, `/?demo=uncovered`, `/?demo=done`.
+
 ## What's built (and tested)
 | Piece | File | Status |
 |---|---|---|

@@ -58,7 +58,24 @@ export default function Page() {
 
   useEffect(() => {
     // ?demo=1 jumps straight to the approval step (used for screenshots and kiosk demos)
-    if (new URLSearchParams(window.location.search).get("demo") === "1") run();
+    const demo = new URLSearchParams(window.location.search).get("demo");
+    if (demo === "1") run();
+    else if (demo) {
+      // Deterministic snapshots of each drill (rule-based parsing), for screenshots and kiosk demos.
+      const pa = (st) => st.approvals.find((a) => a.status === "pending")?.id;
+      const h = demo === "stale" ? "stale" : "fresh";
+      setHealth(h);
+      let st = ingestCancellation(initialState({ rosterHealth: HEALTH[h] }), parseCancellationRules(DEFAULT_CANCELLATION, ROSTER, TIMETABLE));
+      if (demo !== "stale") {
+        st = approve(st, pa(st));
+        st = reply(st, "V1", "Yes, I'll be there", "accept");
+        if (demo === "done") { st = reply(st, "V2", "Sure, on my way", "accept"); st = requestPublish(st); st = approve(st, pa(st)); }
+        if (demo === "decline" || demo === "uncovered") st = reply(st, "V2", "Sorry, I can't make it today", "decline");
+        if (demo === "uncovered") { st = approve(st, pa(st)); st = reply(st, "V3", "Not possible today, sorry", "decline"); }
+      }
+      commit(st);
+      if (demo === "decline") setSel("R1");
+    }
   }, []);
   useEffect(() => { fetch("/api/interpret").then((r) => r.json()).then(setMode).catch(() => setMode({ mode: "rules" })); }, []);
 
